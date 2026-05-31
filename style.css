@@ -1,0 +1,139 @@
+:root {
+    /* Main Theme */
+    --pms-navy: #0f172a;        /* Background Sidebar */
+    --pms-gold: #fbbf24;        /* Aksen & Tombol Aktif */
+    --pms-bg: #f1f5f9;          /* Background Utama */
+    
+    /* Room Status Colors (Standard PMS) */
+    --color-vc: #10b981;        /* Vacant Clean (Hijau) */
+    --color-vd: #f59e0b;        /* Vacant Dirty (Oranye) */
+    --color-oc: #3b82f6;        /* Occupied Clean (Biru) */
+    --color-od: #ef4444;        /* Occupied Dirty (Merah) */
+    --color-ooo: #64748b;       /* Out of Order (Abu-abu) */
+}.sidebar {
+    width: 288px; /* 72 units */
+    background-color: var(--pms-navy);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-btn {
+    width: 100%;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    color: #94a3b8; /* Slate 400 */
+    transition: all 0.2s;
+}
+
+/* State Tombol Aktif */
+.sidebar-btn.active {
+    background-color: #1e293b; /* Slate 800 */
+    color: var(--pms-gold);
+    border-right: 4px solid var(--pms-gold);
+}
+
+.sidebar-btn:hover {
+    background-color: #1e293b;
+    color: white;
+}/* Container Grid */
+.room-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem; /* 8px */
+    justify-content: flex-start;
+}
+
+/* Kotak Kamar Individu */
+.room-unit {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Hover Effect: Memberikan kesan interaktif */
+.room-unit:hover {
+    transform: scale(1.15);
+    z-index: 10;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+/* Status Classes */
+.vc { background-color: var(--color-vc); color: white; }
+.vd { background-color: var(--color-vd); color: white; }
+.oc { background-color: var(--color-oc); color: white; }
+.od { background-color: var(--color-od); color: white; }
+.ooo { background-color: var(--color-ooo); color: white; }.tab-content {
+    display: none; /* Sembunyikan semua tab secara default */
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+}
+
+/* Tab yang aktif akan ditampilkan */
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(5px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}.card-registration {
+    background: white;
+    border-radius: 1.5rem; /* 24px */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid #e2e8f0;
+}
+
+/* Gaya Input Modern */
+input[type="text"], input[type="number"], select {
+    border-bottom: 2px solid #f1f5f9;
+    padding: 0.5rem 0;
+    width: 100%;
+    outline: none;
+    font-weight: 700;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--pms-gold);
+}
+
+/* Folio Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.8); /* Slate 900 dengan opacity */
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.025em;
+}
+
+.font-black {
+    font-weight: 800;
+}
+
+.tracking-tighter {
+    letter-spacing: -0.05em;
+}
